@@ -4,7 +4,7 @@
 
 **Tick off your five daily prayers. Count your daily zikr with a tap.**
 
-[![Open the app](https://img.shields.io/badge/Open_the_app-0a1b3d?style=for-the-badge&logo=githubpages&logoColor=white)](https://areehaabid1.github.io/iman-check/)
+[![Open the app](https://img.shields.io/badge/Open_the_app-0a1b3d?style=for-the-badge&logo=githubpages&logoColor=white)](https://areehaabid1.github.io/Iman-Check/)
 [![Netlify mirror](https://img.shields.io/badge/Netlify_mirror-17346f?style=for-the-badge&logo=netlify&logoColor=white)](https://YOUR-NETLIFY-LINK.netlify.app)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
