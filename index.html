@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1b3d">
+<title>Iman check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0a1b3d;--ink:#eef2ff;--mute:#9db0dd;--card:#12285a;--line:#27407e;--tint:rgba(238,242,255,.12);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(120% 55% at 50% 0%,#17346f 0%,var(--bg) 65%) no-repeat,var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:28px 20px 56px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #7f8cff;outline-offset:2px}
+h1{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.big{font-size:clamp(40px,12vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:8px 0 0}
+h2{font-size:18px;font-weight:600;margin:38px 0 12px}
+.sky{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}
+.arch{position:relative;overflow:hidden;aspect-ratio:3/5;border-radius:999px 999px 12px 12px;border:2px dashed var(--c);background:transparent;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px 12px;transition:background .35s,border-color .35s}
+.arch b{font-size:12.5px;font-weight:600;position:relative}
+.arch small{font-size:11px;opacity:.75;position:relative}
+.arch:active{transform:scale(.97)}
+.arch[aria-pressed=true]{border-style:solid;background:linear-gradient(to top,var(--c2),var(--c));color:var(--fg)}
+.orb{position:absolute;left:50%;top:var(--y);width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--o);opacity:.45;transition:opacity .35s,box-shadow .35s}
+.arch[aria-pressed=true] .orb{opacity:1;box-shadow:0 0 18px 6px var(--o)}
+.moon{background:transparent;box-shadow:inset -7px -2px 0 0 var(--o)}
+.arch[aria-pressed=true] .moon{box-shadow:inset -7px -2px 0 0 var(--o),0 0 16px 2px rgba(244,241,255,.35)}
+.zk{position:relative;overflow:hidden;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.fill{position:absolute;left:0;right:0;bottom:0;background:var(--tint);transition:height .25s}
+.tap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:18px 18px 12px;background:none;border:0;text-align:left;min-height:92px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.tap:active{transform:scale(.985)}
+.nm{font-size:21px;font-weight:600}
+.nm em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:400}
+.ct{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;text-align:right}
+.ct span{font-size:16px;font-weight:400;color:var(--mute)}
+.acts{position:relative;display:flex;gap:4px;padding:0 10px 8px}
+.acts button{background:none;border:0;padding:8px;color:var(--mute);font-size:14px;border-radius:8px;min-height:36px}
+.acts button:hover{color:var(--ink)}
+.empty{color:var(--mute);margin:0 0 12px}
+.add{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.add input{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.add button{grid-column:1/-1;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:13px;font-weight:600}
+.err{grid-column:1/-1;color:#ff8a85;font-size:14px;margin:0;min-height:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.wd{padding:8px 0;border-radius:12px;font-size:13px;color:var(--mute)}
+.wd.now{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.dots{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px}
+.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mute);opacity:.5}
+.dots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="date"></h1>
+  <p class="big" id="head"></p>
+  <p class="sub" id="sub"></p>
+  <div class="sky" id="sky"></div>
+
+  <h2>Zikr</h2>
+  <div id="zikrs"></div>
+
+  <h2>Add a zikr</h2>
+  <div class="add">
+    <input id="nm" placeholder="e.g. Astaghfirullah" maxlength="40" aria-label="Zikr name" autocomplete="off">
+    <input id="tg" type="number" min="1" max="100000" value="33" inputmode="numeric" aria-label="Target count">
+    <p class="err" id="err" role="alert"></p>
+    <button id="addb">Add zikr</button>
+  </div>
+
+  <h2>This week</h2>
+  <div class="week" id="week"></div>
+</main>
+
+<script>
+const PR=[
+ {n:'Fajr',c:'#9d8ce0',c2:'#f1c3d6',fg:'#1c2542',y:'52%',o:'#ffe2b8'},
+ {n:'Zuhr',c:'#ffd84d',c2:'#fff1b0',fg:'#1c2542',y:'14%',o:'#fffdf2'},
+ {n:'Asr',c:'#f4a23e',c2:'#fbd391',fg:'#1c2542',y:'30%',o:'#fff4dc'},
+ {n:'Maghrib',c:'#ea6b63',c2:'#f6ae8c',fg:'#1c2542',y:'54%',o:'#ffe0d0'},
+ {n:'Isha',c:'#4f62c9',c2:'#8a7ee0',fg:'#ffffff',y:'20%',o:'#f4f1ff',moon:1}
+];
+const K='iman:v1';
+const DEF=[{id:'z1',name:'SubhanAllah',target:33},{id:'z2',name:'Alhamdulillah',target:33},{id:'z3',name:'Allahu Akbar',target:33}];
+let S=null,cur='',pend=null,pt=null;
+
+function load(){
+  try{const r=localStorage.getItem(K);S=r?JSON.parse(r):null}catch(e){S=null}
+  if(!S||!Array.isArray(S.zikrs)||!S.days)S={zikrs:DEF.map(z=>({...z})),days:{}};
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function day(){const k=key(new Date());return S.days[k]||(S.days[k]={p:[0,0,0,0,0],z:{}})}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+  const d=day(),n=d.p.reduce((a,b)=>a+b,0);
+  cur=key(new Date());
+  document.getElementById('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('head').textContent=n===5?'All five prayed.':n+' of 5 prayers';
+  const total=S.zikrs.reduce((a,z)=>a+(d.z[z.id]||0),0);
+  document.getElementById('sub').textContent=n===5?'Alhamdulillah. Zikr so far today: '+total:(total?'Zikr so far today: '+total:'Tap a prayer when you have prayed it.');
+  document.getElementById('sky').innerHTML=PR.map((p,i)=>
+    `<button class="arch" data-p="${i}" aria-pressed="${!!d.p[i]}" style="--c:${p.c};--c2:${p.c2};--fg:${p.fg};--y:${p.y};--o:${p.o}"><span class="orb${p.moon?' moon':''}"></span><b>${p.n}</b><small>${d.p[i]?'Prayed':'Not yet'}</small></button>`).join('');
+  renderZ();renderW();
+}
+function renderZ(){
+  const d=day(),el=document.getElementById('zikrs');
+  if(!S.zikrs.length){el.innerHTML='<p class="empty">No zikr yet. Add one below to start counting.</p>';return}
+  el.innerHTML=S.zikrs.map(z=>{
+    const c=d.z[z.id]||0,pct=Math.min(100,c/z.target*100),done=c>=z.target;
+    return `<div class="zk"><div class="fill" style="height:${pct}%"></div>
+    <button class="tap" data-t="${z.id}" aria-label="${esc(z.name)}: ${c} of ${z.target}. Tap to count"><span class="nm">${esc(z.name)}<em>${done?'Target reached':(z.target-c)+' to go'}</em></span><span class="ct">${c}<span> / ${z.target}</span></span></button>
+    <div class="acts"><button data-u="${z.id}">Undo</button><button data-r="${z.id}">Reset</button><button data-x="${z.id}">${pend===z.id?'Tap again to remove':'Remove'}</button></div></div>`}).join('');
+}
+function renderW(){
+  const out=[];
+  for(let i=6;i>=0;i--){
+    const dt=new Date();dt.setDate(dt.getDate()-i);
+    const r=S.days[key(dt)],p=r?r.p:[0,0,0,0,0];
+    out.push(`<div class="wd${i===0?' now':''}">${dt.toLocaleDateString(undefined,{weekday:'narrow'})}<div class="dots" aria-label="${p.reduce((a,b)=>a+b,0)} of 5 prayers">${p.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div></div>`);
+  }
+  document.getElementById('week').innerHTML=out.join('');
+}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=day();
+  if(b.dataset.p!==undefined){const i=+b.dataset.p;d.p[i]=d.p[i]?0:1;buzz();save();render()}
+  else if(b.dataset.t){d.z[b.dataset.t]=(d.z[b.dataset.t]||0)+1;buzz();save();render()}
+  else if(b.dataset.u){const id=b.dataset.u;d.z[id]=Math.max(0,(d.z[id]||0)-1);save();render()}
+  else if(b.dataset.r){d.z[b.dataset.r]=0;save();render()}
+  else if(b.dataset.x){
+    const id=b.dataset.x;
+    if(pend===id){S.zikrs=S.zikrs.filter(z=>z.id!==id);pend=null;save();render()}
+    else{pend=id;clearTimeout(pt);pt=setTimeout(()=>{pend=null;renderZ()},3000);renderZ()}
+  }
+  else if(b.id==='addb')add();
+});
+function add(){
+  const nm=document.getElementById('nm'),tg=document.getElementById('tg'),err=document.getElementById('err');
+  const name=nm.value.trim(),target=Math.floor(+tg.value);
+  if(!name){err.textContent='Enter a name for the zikr.';nm.focus();return}
+  if(!(target>=1)||target>100000){err.textContent='Target must be between 1 and 100000.';tg.focus();return}
+  err.textContent='';
+  S.zikrs.push({id:'z'+Date.now().toString(36),name,target});
+  nm.value='';save();renderZ();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='nm'||e.target.id==='tg'))add()});
+function tick(){if(key(new Date())!==cur)render()}
+document.addEventListener('visibilitychange',tick);
+setInterval(tick,60000);
+load();render();
+</script>
+</body>
+</html>
